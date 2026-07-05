@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased;
+    overflow-x: hidden;
+    background: #0a0a0f;
+    color: #e2e8f0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3d1018;
+    border-radius: 4px;
+    border: 2px solid #0a0a0f;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5c1820;
+  }
+
+  ::selection {
+    background: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+  }
+}
+
+@layer components {
+  /* ── Dark neumorphic surfaces ────────────────────────── */
+  .neu-surface {
+    background: #14141c;
+    box-shadow:
+      8px 8px 16px rgba(0, 0, 0, 0.6),
+      -8px -8px 16px rgba(50, 20, 25, 0.15);
+    border-radius: 16px;
+  }
+
+  .neu-surface-sm {
+    background: #14141c;
+    box-shadow:
+      4px 4px 8px rgba(0, 0, 0, 0.5),
+      -4px -4px 8px rgba(50, 20, 25, 0.1);
+    border-radius: 12px;
+  }
+
+  .neu-inset {
+    background: #0e0e14;
+    box-shadow:
+      inset 4px 4px 8px rgba(0, 0, 0, 0.6),
+      inset -4px -4px 8px rgba(50, 20, 25, 0.1);
+    border-radius: 12px;
+  }
+
+  .neu-inset-sm {
+    background: #0e0e14;
+    box-shadow:
+      inset 3px 3px 6px rgba(0, 0, 0, 0.5),
+      inset -3px -3px 6px rgba(50, 20, 25, 0.08);
+    border-radius: 10px;
+  }
+
+  .neu-card {
+    background: #14141c;
+    box-shadow:
+      6px 6px 14px rgba(0, 0, 0, 0.55),
+      -6px -6px 14px rgba(50, 20, 25, 0.12);
+    border-radius: 16px;
+    border: 1px solid rgba(239, 68, 68, 0.06);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .neu-card:hover {
+    box-shadow:
+      8px 8px 18px rgba(0, 0, 0, 0.6),
+      -8px -8px 18px rgba(80, 30, 35, 0.18);
+    border-color: rgba(239, 68, 68, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .neu-card-interactive {
+    background: #14141c;
+    box-shadow:
+      6px 6px 14px rgba(0, 0, 0, 0.55),
+      -6px -6px 14px rgba(50, 20, 25, 0.12);
+    border-radius: 16px;
+    border: 1px solid rgba(239, 68, 68, 0.06);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+  .neu-card-interactive:hover {
+    box-shadow:
+      inset 3px 3px 7px rgba(0, 0, 0, 0.5),
+      inset -3px -3px 7px rgba(50, 20, 25, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    transform: translateY(-1px);
+  }
+  .neu-card-interactive:active {
+    box-shadow:
+      inset 5px 5px 10px rgba(0, 0, 0, 0.6),
+      inset -5px -5px 10px rgba(50, 20, 25, 0.1);
+    transform: translateY(0);
+  }
+
+  /* ── Neumorphic buttons ─────────────────────────────── */
+  .neu-btn {
+    background: #14141c;
+    box-shadow:
+      5px 5px 10px rgba(0, 0, 0, 0.5),
+      -5px -5px 10px rgba(50, 20, 25, 0.12);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    color: #cbd5e1;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .neu-btn:hover {
+    box-shadow:
+      6px 6px 12px rgba(0, 0, 0, 0.55),
+      -6px -6px 12px rgba(80, 30, 35, 0.15);
+    color: #ef4444;
+  }
+  .neu-btn:active {
+    box-shadow:
+      inset 3px 3px 7px rgba(0, 0, 0, 0.5),
+      inset -3px -3px 7px rgba(50, 20, 25, 0.1);
+    color: #ef4444;
+  }
+
+  .neu-btn-primary {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow:
+      5px 5px 10px rgba(220, 38, 38, 0.3),
+      -5px -5px 10px rgba(50, 20, 25, 0.12);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    color: #ffffff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .neu-btn-primary:hover {
+    box-shadow:
+      6px 6px 14px rgba(239, 68, 68, 0.4),
+      -6px -6px 14px rgba(80, 30, 35, 0.15);
+    transform: translateY(-1px);
+  }
+  .neu-btn-primary:active {
+    box-shadow:
+      inset 3px 3px 7px rgba(153, 27, 27, 0.5),
+      inset -3px -3px 7px rgba(50, 20, 25, 0.1);
+    transform: translateY(0);
+  }
+
+  /* ── Neumorphic icon containers ────────────────────── */
+  .neu-icon {
+    background: #14141c;
+    box-shadow:
+      4px 4px 8px rgba(0, 0, 0, 0.5),
+      -4px -4px 8px rgba(50, 20, 25, 0.12);
+    border-radius: 12px;
+  }
+
+  .neu-icon-inset {
+    background: #0e0e14;
+    box-shadow:
+      inset 3px 3px 6px rgba(0, 0, 0, 0.5),
+      inset -3px -3px 6px rgba(50, 20, 25, 0.08);
+    border-radius: 10px;
+  }
+
+  /* ── Neumorphic progress bars ──────────────────────── */
+  .neu-bar {
+    background: #0e0e14;
+    box-shadow:
+      inset 3px 3px 6px rgba(0, 0, 0, 0.5),
+      inset -3px -3px 6px rgba(50, 20, 25, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .neu-bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+  .neu-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* ── Neumorphic inputs ─────────────────────────────── */
+  .neu-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #0e0e14;
+    box-shadow:
+      inset 3px 3px 6px rgba(0, 0, 0, 0.5),
+      inset -3px -3px 6px rgba(50, 20, 25, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.08);
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all 0.3s;
+  }
+  .neu-input:focus {
+    border-color: rgba(239, 68, 68, 0.3);
+    box-shadow:
+      inset 4px 4px 8px rgba(0, 0, 0, 0.5),
+      inset -4px -4px 8px rgba(50, 20, 25, 0.08),
+      0 0 0 1px rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+  }
+  .neu-input::placeholder {
+    color: #64748b;
+  }
+  .neu-input option {
+    background: #14141c;
+    color: #e2e8f0;
+  }
+
+  /* ── Text styles ───────────────────────────────────── */
+  .text-primary {
+    color: #ef4444;
+  }
+  .text-secondary {
+    color: #f87171;
+  }
+  .text-accent {
+    color: #fb923c;
+  }
+  .text-success {
+    color: #34d399;
+  }
+  .text-warning {
+    color: #fbbf24;
+  }
+  .text-danger {
+    color: #f87171;
+  }
+  .text-muted {
+    color: #64748b;
+  }
+  .text-dark {
+    color: #f1f5f9;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-emerald {
+    background: linear-gradient(135deg, #34d399, #fb923c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Chip / badge ───────────────────────────────────── */
+  .neu-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #14141c;
+    box-shadow:
+      2px 2px 5px rgba(0, 0, 0, 0.4),
+      -2px -2px 5px rgba(50, 20, 25, 0.08);
+  }
+
+  /* ── Neumorphic divider ────────────────────────────── */
+  .neu-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.15), transparent);
+  }
+}
+
+@layer utilities {
+  .text-shadow-none {
+    text-shadow: none;
+  }
+}
